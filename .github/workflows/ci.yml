@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        package-manager: [npm, yarn, pnpm]
+
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: ${{ matrix.package-manager }}
+
+      - name: Install dependencies
+        run: |
+          if [ "${{ matrix.package-manager }}" = "npm" ]; then npm install; fi
+          if [ "${{ matrix.package-manager }}" = "yarn" ]; then yarn install --frozen-lockfile; fi
+          if [ "${{ matrix.package-manager }}" = "pnpm" ]; then corepack enable && pnpm install --frozen-lockfile; fi
+
+      - name: Lint
+        run: |
+          if [ "${{ matrix.package-manager }}" = "npm" ]; then npm run lint --if-present; fi
+          if [ "${{ matrix.package-manager }}" = "yarn" ]; then yarn lint --if-present; fi
+          if [ "${{ matrix.package-manager }}" = "pnpm" ]; then pnpm run lint --if-present; fi
+
+      - name: Build
+        run: |
+          if [ "${{ matrix.package-manager }}" = "npm" ]; then npm run build --if-present; fi
+          if [ "${{ matrix.package-manager }}" = "yarn" ]; then yarn build --if-present; fi
+          if [ "${{ matrix.package-manager }}" = "pnpm" ]; then pnpm run build --if-present; fi
+
+      - name: Test
+        run: |
+          if [ "${{ matrix.package-manager }}" = "npm" ]; then npm run test --if-present; fi
+          if [ "${{ matrix.package-manager }}" = "yarn" ]; then yarn test --if-present; fi
+          if [ "${{ matrix.package-manager }}" = "pnpm" ]; then pnpm run test --if-present; fi

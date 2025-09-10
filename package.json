@@ -1,0 +1,51 @@
+{
+  "name": "react-cmdk",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Accessible, headless command palette & shortcuts for React (Tailwind-first).",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsup src/index.ts --dts --format cjs,esm",
+    "lint": "eslint src --ext .ts,.tsx",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "react",
+    "command-palette",
+    "shortcuts",
+    "tailwind",
+    "a11y"
+  ],
+  "author": "Gaurav Thorat",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^24.3.1",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^8.0.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.13",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "vitest": "^1.6.1"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.2"
+  }
+}

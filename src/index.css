@@ -1,0 +1,8 @@
+/* src/index.css */
+
+/* Tailwind reset or your global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* or leave empty if no Tailwind yet */
