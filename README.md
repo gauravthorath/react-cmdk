@@ -1,4 +1,4 @@
-# ⚡ react-cmdk
+# ⚡ react-tw-headless
 
 Accessible, headless **command palette** + **keyboard shortcuts** for React apps.  
 Tailwind-first examples included.
@@ -15,24 +15,24 @@ Tailwind-first examples included.
 
 With pnpm:
 ```bash
-pnpm add react-cmdk
+pnpm add react-tw-headless
 ```
 
 With npm:
 ```bash
-npm install react-cmdk
+npm install react-tw-headless
 ```
 
 With yarn:
 ```bash
-yarn add react-cmdk
+yarn add react-tw-headless
 ```
 
 ## 📖 Usage
 
 ```tsx
 import React, { useState } from "react";
-import { CommandPalette } from "react-cmdk";
+import { CommandPalette } from "react-tw-headless";
 
 export default function App() {
   const [open, setOpen] = useState(false);

@@ -9,8 +9,8 @@ export default defineConfig({
 	build: {
 		lib: {
 			entry: "src/index.ts",
-			name: "ReactCmdk",
-			fileName: (format) => `react-cmdk.${format}.js`,
+			name: "ReactTwHeadless",
+			fileName: (format) => `react-tw-headless.${format}.js`,
 		},
 		rollupOptions: {
 			external: ["react", "react-dom"],

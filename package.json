@@ -1,5 +1,5 @@
 {
-  "name": "react-cmdk",
+  "name": "react-tw-headless",
   "version": "0.1.0",
   "type": "module",
   "description": "Accessible, headless command palette & shortcuts for React (Tailwind-first).",
